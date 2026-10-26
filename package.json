@@ -1,0 +1,37 @@
+{
+  "name": "pathivara-montessori",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "setup:sheet": "tsx --env-file=.env.local scripts/setup-sheet.ts",
+    "check:integrations": "tsx --env-file=.env.local scripts/check-integrations.ts",
+    "test:live": "tsx --env-file=.env.local scripts/test-live-order.ts"
+  },
+  "dependencies": {
+    "@upstash/redis": "^1.36.0",
+    "google-auth-library": "^10.0.0",
+    "lucide-react": "^0.468.0",
+    "next": "16.4.3",
+    "nodemailer": "^10.2.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^22.0.0",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "prettier": "^3.9.10",
+    "sharp": "^0.34.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}
