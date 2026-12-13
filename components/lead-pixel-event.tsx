@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Script from "next/script";
 
 declare global {
@@ -10,23 +10,25 @@ declare global {
 }
 
 export function LeadPixelEvent({ reference }: { reference: string }) {
-  useEffect(() => {
-    const key = `pm-meta-lead-${reference}`;
-    if (sessionStorage.getItem(key)) return;
+  const sent = useRef(false);
+
+  function trackPurchase() {
+    const key = `pm-meta-purchase-${reference}`;
+    if (sent.current || !window.fbq || sessionStorage.getItem(key)) return;
+    window.fbq("track", "Purchase");
     sessionStorage.setItem(key, "sent");
-    window.fbq?.("track", "Lead");
+    sent.current = true;
+  }
+
+  useEffect(() => {
+    trackPurchase();
   }, [reference]);
 
   return (
     <Script
-      id="meta-pixel-lead"
+      id="meta-pixel-purchase"
       strategy="afterInteractive"
-      onReady={() => {
-        const key = `pm-meta-lead-${reference}`;
-        if (sessionStorage.getItem(key)) return;
-        sessionStorage.setItem(key, "sent");
-        window.fbq?.("track", "Lead");
-      }}
+      onReady={trackPurchase}
     >
       {""}
     </Script>
