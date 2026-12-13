@@ -1,6 +1,6 @@
 import { Header, Footer } from "@/components/brand";
 import { Receipt } from "@/components/receipt";
-import Script from "next/script";
+import { LeadPixelEvent } from "@/components/lead-pixel-event";
 export const metadata = {
   title: "Your next chapter",
   robots: { index: false, follow: false },
@@ -18,9 +18,7 @@ export default async function ThankYou({
       <Header simple />
       <Receipt reference={safe} />
       <Footer />
-      <Script id="meta-pixel-purchase" strategy="afterInteractive">
-        {`fbq('track', 'Purchase');`}
-      </Script>
+      {safe && <LeadPixelEvent reference={safe} />}
     </>
   );
 }
